@@ -6,24 +6,26 @@ import { withUserConfig } from "../utils/config-overlay.ts";
  * 类型见 src/types/config.ts。
  */
 export const profileConfig: ProfileConfig = withUserConfig("profile", {
-	avatar: "assets/images/Shinobu.webp", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
-	name: "Lex",
-	bio: "上海高中生, 喜欢Linux运维, 书法. 欢迎来看我的碎碎念~",
+	avatar: "assets/images/demo-avatar.webp", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
+	name: "Shirone",
+	bio: "The rain remembers what the sky forgot to say.",
 	links: [
 		{
+			name: "X",
+			icon: "fa7-brands:x-twitter", // Visit https://icones.js.org/ for icon codes
+			// You will need to install the corresponding icon set if it's not already included
+			// `pnpm add @iconify-json/<icon-set-name>`
+			url: "https://x.com",
+		},
+		{
+			name: "Steam",
+			icon: "fa7-brands:steam",
+			url: "https://store.steampowered.com",
+		},
+		{
 			name: "GitHub",
-			icon: "fa6-brands:github",
-			url: "https://github.com/Shadowstriker23", // TODO: 替换
-		},
-		{
-			name: "Bilibili",
-			icon: "fa6-brands:bilibili",
-			url: "https://space.bilibili.com/1092682392?spm_id_from=333.937.0.0", // TODO: 替换
-		},
-		{
-			name: "Pixiv",
-			icon: "fa6-brands:pixiv",
-			url: "https://www.pixiv.net/users/97685518", // TODO: 替换
+			icon: "fa7-brands:github",
+			url: "https://github.com/LyraVoid/Shirone",
 		},
 	],
 });
