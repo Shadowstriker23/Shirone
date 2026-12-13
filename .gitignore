@@ -77,3 +77,24 @@ artifacts/lighthouse/*
 
 # generated AI skills plugin packages
 artifacts/shirone-ai-*
+
+# content repository (materialized by `pnpm content:sync`)
+# 与上游 `pnpm content:eject` 生成的清单一致：内容仓拥有这些路径，本仓不再跟踪新文件。
+# 注意 /src/data/*.ts、src/user/user-config.ts、config/FooterConfig.html 仍然是被跟踪的，
+# 因为 `astro check` 与 ci.yml 需要它们可以在「无内容源」的新克隆里直接解析；
+# 它们由 sync 覆写后仍会显示为 modified，提交前用
+#   git restore src/data src/user/user-config.ts src/config/FooterConfig.html
+# 还原即可。
+/src/content/
+/src/data/*.ts
+/src/user/user-config.ts
+/src/config/FooterConfig.html
+/src/assets/images/
+/public/images/
+/public/assets/banner/
+/public/assets/music/
+/public/assets/projects/
+/public/assets/anime/*.webp
+# 内容仓自备的站点图标；主题自带的 /public/logo/icon.webp 仍可跟踪
+/public/logo/*
+!/public/logo/icon.webp
